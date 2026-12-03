@@ -20,3 +20,12 @@
 
 /* Include the engine's views in the Tailwind build */
 @source "../../../../../app/views/**/*.erb";
+
+/* Absolute copies of the /usr/local sources. The relative lines above only
+   resolve when this repo's parent directory is the filesystem root. */
+@source "/usr/local/lib/ruby/gems/**/bundler/gems/RecordingStudio-*/app/views/**/*.erb";
+@source "/usr/local/bundle/ruby/**/bundler/gems/RecordingStudio-*/app/views/**/*.erb";
+@source "/usr/local/lib/ruby/gems/**/bundler/gems/RecordingStudio_notifications-*/app/views/**/*.erb";
+@source "/usr/local/bundle/ruby/**/bundler/gems/RecordingStudio_notifications-*/app/views/**/*.erb";
+@source "/usr/local/lib/ruby/gems/**/bundler/gems/flatpack-*/app/components/**/*.{rb,erb}";
+@source "/usr/local/bundle/ruby/**/bundler/gems/flatpack-*/app/components/**/*.{rb,erb}";

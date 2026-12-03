@@ -16,8 +16,9 @@ class PageCommentMailTest < ActiveSupport::TestCase
       recipient: user,
       actor: user,
       root_recording: root,
-      title: "New comment on Launch plan",
-      body: "Looks good.",
+      title_key: "dummy.notifications.literal.title",
+      body_key: "dummy.notifications.literal.body",
+      params: { text: "New comment on Launch plan", body: "Looks good." },
       channels: [:email],
       idempotency_key: "page-comment-mail/#{SecureRandom.uuid}"
     )

@@ -7,8 +7,8 @@ register_dummy_notification_types = lambda do
     # Register notification types used by the dummy app.
     config.notification_types.register(
       :generic,
-      label: "Generic notification",
-      description: "Default in-app notification",
+      label_key: "dummy.notifications.types.generic.label",
+      description_key: "dummy.notifications.types.generic.description",
       icon: :bell,
       default_channels: [:in_app, :email],
       available_channels: [:in_app, :email],
@@ -19,8 +19,8 @@ register_dummy_notification_types = lambda do
 
     config.notification_types.register(
       :page_created,
-      label: "Page created",
-      description: "A page was created in one of your workspaces",
+      label_key: "dummy.notifications.types.page_created.label",
+      description_key: "dummy.notifications.types.page_created.description",
       icon: :document_text,
       default_channels: [:in_app, :email],
       available_channels: [:in_app, :email],
@@ -31,8 +31,8 @@ register_dummy_notification_types = lambda do
 
     config.notification_types.register(
       :page_comment,
-      label: "Page comment",
-      description: "A page received a new comment",
+      label_key: "dummy.notifications.types.page_comment.label",
+      description_key: "dummy.notifications.types.page_comment.description",
       icon: :chat_bubble_left_right,
       default_channels: [:in_app, :email],
       available_channels: [:in_app, :email],
@@ -49,8 +49,8 @@ register_dummy_notification_types = lambda do
 
     config.notification_types.register(
       :system_announcement,
-      label: "System announcement",
-      description: "Global system notification sent to all users",
+      label_key: "dummy.notifications.types.system_announcement.label",
+      description_key: "dummy.notifications.types.system_announcement.description",
       icon: :megaphone,
       default_channels: [:in_app, :email],
       available_channels: [:in_app, :email],
