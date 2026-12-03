@@ -53,7 +53,7 @@ For local development in this repository, parent gems are sourced from GitHub
 tags. Current pins include Recording Studio `~> 7.8` (`v7.8.0`; runtime
 `>= 7.1` and `< 8.0`), Accessible `~> 0.58` (`v0.58.0`), Trashable `~> 1.3`
 (`v1.3.0`, `require: false`; query-only for Accessible), notifications
-`~> 0.21` (`v0.21.0`; runtime `>= 0.20.0` and `< 1.0`), Metrics `~> 0.10`
+`~> 0.23` (`v0.23.0`; runtime `>= 0.23.0` and `< 1.0`), Metrics `~> 0.10`
 (`v0.10.0`), and FlatPack `~> 0.2` (`v0.2.0`). The dummy also pins
 Commentable `v0.12.0`, Root Switchable `~> 0.17` (`v0.17.0`), and Cache
 `~> 0.8` (`v0.8.0`). Notifications requires API `~> 1.21` (`v1.21.2`), which
@@ -109,7 +109,8 @@ Enable email on a notification type in the parent engine:
 ```ruby
 RecordingStudioNotifications.register_notification_type(
   :page_comment,
-  label: "Page comment",
+  label_key: "notifications.types.page_comment.label",
+  description_key: "notifications.types.page_comment.description",
   default_channels: %i[in_app email],
   available_channels: %i[in_app email],
   scope: :root,
@@ -136,8 +137,9 @@ RecordingStudioNotifications.notify(
   notification_type: :page_comment,
   recipient: user,
   notifiable: page,
-  title: "New comment",
-  body: "A collaborator commented on your page.",
+  title_key: "notifications.page_comment.title",
+  body_key: "notifications.page_comment.body",
+  params: { page: page.title },
   url: page_url(page)
 )
 ```

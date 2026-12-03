@@ -99,8 +99,12 @@ module Notifications
         actor: actor,
         root_recording: root_recording,
         recording: page_recording,
-        title: "New comment on #{page.title.presence || 'a page'}",
-        body: comment&.body.to_s,
+        title_key: "dummy.notifications.page_comment.title",
+        body_key: "dummy.notifications.page_comment.body",
+        params: {
+          page: page.title.presence || "a page",
+          comment: comment&.body.to_s
+        },
         url: comments_path_for(page_recording),
         metadata: {
           source: "page_comment",

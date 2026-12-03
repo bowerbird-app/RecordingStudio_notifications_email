@@ -2,9 +2,9 @@ source "https://rubygems.org"
 
 # Email notification channel under test
 gem "recording_studio_notifications_email", path: "../.."
-gem "recording_studio_notifications", "~> 0.21",
+gem "recording_studio_notifications", "~> 0.23",
     github: "bowerbird-app/RecordingStudio_notifications",
-    tag: "v0.21.0"
+    tag: "v0.23.0"
 
 # RecordingStudio engine
 gem "recording_studio", "~> 7.8", github: "bowerbird-app/RecordingStudio", tag: "v7.8.0"
@@ -34,9 +34,9 @@ gem "propshaft"
 # Use postgresql as the database for Active Record
 gem "pg", "~> 1.1"
 # Use the Puma web server [https://github.com/puma/puma]
-gem "puma", ">= 5.0"
-# Kamal pulls net-ssh; keep a patched release (GHSA coverage starts at 7.3.8).
-gem "net-ssh", ">= 7.3.8"
+gem "puma", ">= 8.1.2"
+# Kamal stays on net-ssh 7.3. 7.3.10 is the patched release.
+gem "net-ssh", ">= 7.3.10"
 # Use JavaScript with ESM import maps [https://github.com/rails/importmap-rails]
 gem "importmap-rails"
 # Hotwire's SPA-like page accelerator [https://turbo.hotwired.dev]

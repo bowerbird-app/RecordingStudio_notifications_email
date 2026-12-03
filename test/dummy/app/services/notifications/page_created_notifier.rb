@@ -23,8 +23,12 @@ module Notifications
           actor: actor,
           root_recording: root_recording,
           recording: recording,
-          title: "New page in #{workspace_name}",
-          body: page.title.presence || "A page was created",
+          title_key: "dummy.notifications.page_created.title",
+          body_key: "dummy.notifications.page_created.body",
+          params: {
+            workspace: workspace_name,
+            page: page.title.presence || "A page was created"
+          },
           metadata: {
             source: "page_created",
             page_id: page.id,

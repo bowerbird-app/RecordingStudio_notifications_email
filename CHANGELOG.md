@@ -4,6 +4,39 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [0.8.0] - 2026-12-03
+
+### Changed
+
+- Requires `recording_studio_notifications` `>= 0.23.0`, `< 1.0`.
+  Development and the dummy pin `~> 0.23` (`v0.23.0`).
+- `ActionMailerAdapter#deliver` and `#deliver_rollup` render inside
+  `RecordingStudioNotifications.with_recipient_locale`. The adapter still
+  calls `deliver_now`.
+- Mail chrome stays English. "View notification", "Unsubscribe", and the
+  rollup subject "N notifications" do not follow the recipient locale.
+  The notification title and body do.
+
+### Upgrade notes
+
+- Bump this gem to `0.8.0` and Notifications to `>= 0.23.0`, `< 1.0`.
+- Run the Notifications 0.23 migration
+  `20261203010000_replace_notification_text_with_translation_keys`.
+  It deletes every notification, delivery, and reply. Preference rows stay.
+  `down` is irreversible.
+- Replace `register` `label:` and `description:` with `label_key:` and
+  `description_key:`.
+- Replace `notify`, `notify_each`, and `notify_fan_out` `title:` and
+  `body:` with `title_key:`, `body_key:`, and `params:`.
+- This gem adds no migration. Suppressions, reply signing, and
+  List-Unsubscribe headers are unchanged.
+- The dummy Tailwind file lists Recording Studio, Notifications, and
+  Flatpack as absolute `@source` paths, so a checkout that is not at the
+  filesystem root still builds Flatpack component classes. Rebuild with
+  `bin/rails tailwindcss:build` from `test/dummy`.
+- The dummy pins `puma` `>= 8.1.2` and `net-ssh` `>= 7.3.10`. Kamal stays
+  on the net-ssh 7.3 line.
+
 ## [0.7.0] - 2026-11-19
 
 ### Changed
@@ -522,7 +555,8 @@ unchanged.
 - Expiring signed correlation references.
 - Recording Studio-backed normalized event facade.
 
-[Unreleased]: https://github.com/bowerbird-app/RecordingStudio_notifications_email/compare/v0.7.0...HEAD
+[Unreleased]: https://github.com/bowerbird-app/RecordingStudio_notifications_email/compare/v0.8.0...HEAD
+[0.8.0]: https://github.com/bowerbird-app/RecordingStudio_notifications_email/compare/v0.7.0...v0.8.0
 [0.7.0]: https://github.com/bowerbird-app/RecordingStudio_notifications_email/compare/v0.6.0...v0.7.0
 [0.6.0]: https://github.com/bowerbird-app/RecordingStudio_notifications_email/compare/v0.5.4...v0.6.0
 [0.5.2]: https://github.com/bowerbird-app/RecordingStudio_notifications_email/compare/v0.5.1...v0.5.2

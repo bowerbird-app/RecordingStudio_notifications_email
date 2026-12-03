@@ -1,5 +1,42 @@
 # Upgrading
 
+## 0.8.0
+
+This gem requires Notifications `>= 0.23.0`, `< 1.0`. Development and the
+dummy pin `~> 0.23` (`v0.23.0`). Recording Studio stays `>= 7.1`, `< 8.0`.
+
+`ActionMailerAdapter#deliver` and `#deliver_rollup` render inside
+`RecordingStudioNotifications.with_recipient_locale`. The locale is
+`recipient.locale` when that value is in `I18n.available_locales`.
+Otherwise it is `I18n.default_locale`. The adapter still calls
+`deliver_now`. Mail chrome stays English. That includes "View notification",
+"Unsubscribe", and the rollup subject "N notifications". Only the
+notification title and body follow the recipient locale.
+
+### Upgrade notes
+
+1. Bump this gem to `0.8.0`.
+2. Bump Notifications to `>= 0.23.0`, `< 1.0`.
+3. Run the Notifications 0.23 migration
+   `20261203010000_replace_notification_text_with_translation_keys`.
+   That migration deletes every notification, delivery, and reply.
+   Preference rows stay. `down` is irreversible.
+4. Replace `register` arguments `label:` and `description:` with
+   `label_key:` and `description_key:`. Put the strings in a locale file.
+5. Replace `notify`, `notify_each`, and `notify_fan_out` arguments
+   `title:` and `body:` with `title_key:`, `body_key:`, and `params:`.
+
+This gem adds no migration of its own. Suppressions, reply signing, and
+List-Unsubscribe headers are unchanged.
+
+The dummy Tailwind file lists the Recording Studio, Notifications, and
+Flatpack gem trees as absolute `@source` paths. A checkout that is not at
+the filesystem root still picks up Flatpack component classes. Rebuild with
+`bin/rails tailwindcss:build` from `test/dummy`.
+
+The dummy pins `puma` `>= 8.1.2` and `net-ssh` `>= 7.3.10`. Kamal stays on
+the net-ssh 7.3 line.
+
 ## 0.7.0
 
 Development and dummy apps pin Recording Studio `~> 7.8` (`v7.8.0`),
@@ -132,7 +169,8 @@ be an available channel.
 ```ruby
 RecordingStudioNotifications.register_notification_type(
   :page_comment,
-  label: "Page comment",
+  label_key: "notifications.types.page_comment.label",
+  description_key: "notifications.types.page_comment.description",
   available_channels: %i[in_app email],
   channel_options: {
     email: {
@@ -142,6 +180,9 @@ RecordingStudioNotifications.register_notification_type(
   }
 )
 ```
+
+`label_key:` and `description_key:` are the Notifications 0.23 arguments.
+See 0.8.0. This 0.5.0 release stored template paths in `channel_options`.
 
 Read a path with `definition.channel_options.dig(:email, :individual_mailer)`
 or `:rollup_mailer`. This gem no longer accepts `individual_mailer:` or

@@ -51,7 +51,7 @@ place and email delivery details in another.
 | Background jobs and retries | Owns delivery job, retry behavior, and status | Does not create a second job |
 | In-app notifications | Renders and manages the inbox | Does not manage the inbox |
 | Email recipient address | Supplies recipient object | Resolves email address |
-| Email content | Supplies title, body, URL, and context | Selects template and renders message |
+| Email content | Stores `title_key`, `body_key`, and `params` | Renders the title and body in the recipient locale, then selects the template |
 | Sending email | Calls the registered channel | Calls Action Mailer `deliver_now` |
 | Delivery status | Marks delivery delivered or failed | Lets errors reach the core workflow |
 | Marking read | Owns the notification `open` route | Links individual emails to that route |
@@ -150,8 +150,11 @@ RecordingStudioNotifications.register_notification_type(
   :page_comment,
   # A stable identifier used when the application creates this notification.
 
-  label: "Page comment",
-  # Human-readable label for settings and inbox UI.
+  label_key: "notifications.types.page_comment.label",
+  # Locale key for the name shown in settings and the inbox.
+
+  description_key: "notifications.types.page_comment.description",
+  # Optional locale key for the preference description.
 
   default_channels: %i[in_app email],
   # Channels enabled by default for a new user, subject to product rules.
@@ -194,11 +197,14 @@ RecordingStudioNotifications.notify(
   recording: page_recording,
   # Recording Studio context used by the inbox and notification UI.
 
-  title: "New comment on Quarterly roadmap",
-  # Short, visible subject-style text.
+  title_key: "notifications.page_comment.title",
+  # Locale key for the heading. The email subject is that sentence.
 
-  body: "Please review the revised launch date.",
-  # Supporting detail displayed in the inbox and email.
+  body_key: "notifications.page_comment.body",
+  # Locale key for the supporting detail in the inbox and the email.
+
+  params: { page: "Quarterly roadmap" },
+  # Values interpolated into the title and body translations.
 
   url: "/recordings/123/comments/all",
   # The in-app destination after the notification is opened.
@@ -235,12 +241,13 @@ RecordingStudioNotifications.register_channel(
 
 When core's delivery job processes an eligible email delivery, the adapter:
 
-1. Wraps raw notification data in a presentation-safe `Event` object.
-2. Resolves the recipient email address.
-3. Selects the template for the notification type.
-4. Builds a signed correlation reference.
-5. Calls the configured Action Mailer class.
-6. Calls `deliver_now` inside core's existing delivery job.
+1. Sets the locale from `recipient.locale` when that value is one of `I18n.available_locales`. Otherwise it uses `I18n.default_locale`.
+2. Wraps the notification in a presentation-safe `Event` and reads the rendered title and body.
+3. Resolves the recipient email address.
+4. Selects the template for the notification type.
+5. Builds a signed correlation reference.
+6. Calls the configured Action Mailer class.
+7. Calls `deliver_now` inside core's existing delivery job. The locale stays on this call. `deliver_later` would drop it.
 
 The use of `deliver_now` here is intentional. Core already decided whether work
 should be asynchronous and already owns retries. Creating another background
@@ -266,7 +273,8 @@ paths with the notification type.
 ```ruby
 RecordingStudioNotifications.register_notification_type(
   :page_comment,
-  label: "Page comment",
+  label_key: "notifications.types.page_comment.label",
+  description_key: "notifications.types.page_comment.description",
   default_channels: %i[in_app email],
   available_channels: %i[in_app email],
   scope: :root,

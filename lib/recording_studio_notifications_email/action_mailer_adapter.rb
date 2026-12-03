@@ -12,25 +12,27 @@ module RecordingStudioNotificationsEmail
     end
 
     def deliver(notification:, delivery:)
-      event = Event.wrap(notification, delivery: delivery)
-      reference = DeliveryToken.sign(notification: notification, delivery: delivery, configuration: @configuration)
-      to = recipient_for(event)
-      raise_if_suppressed!(to)
-      thread_reference = thread_reference_for([notification])
-      message = mailer.with(
-        event: event,
-        to: to,
-        from: configured_from,
-        reply_to: outbound_reply_to(notification, delivery),
-        template_path: individual_template_path_for(event),
-        tracked_notification_path: tracked_notification_path(notification),
-        correlation_reference: reference,
-        message_id: DeliveryToken.message_id(reference, configuration: @configuration),
-        in_reply_to: thread_reference,
-        references: thread_reference
-      ).notification
+      RecordingStudioNotifications.with_recipient_locale(notification.recipient) do
+        event = Event.wrap(notification, delivery: delivery)
+        reference = DeliveryToken.sign(notification: notification, delivery: delivery, configuration: @configuration)
+        to = recipient_for(event)
+        raise_if_suppressed!(to)
+        thread_reference = thread_reference_for([notification])
+        message = mailer.with(
+          event: event,
+          to: to,
+          from: configured_from,
+          reply_to: outbound_reply_to(notification, delivery),
+          template_path: individual_template_path_for(event),
+          tracked_notification_path: tracked_notification_path(notification),
+          correlation_reference: reference,
+          message_id: DeliveryToken.message_id(reference, configuration: @configuration),
+          in_reply_to: thread_reference,
+          references: thread_reference
+        ).notification
 
-      message.deliver_now
+        message.deliver_now
+      end
     end
 
     def deliver_rollup(notifications:, deliveries:, rollup_key:, cadence:, period_starts_at:, period_ends_at:,
@@ -40,6 +42,23 @@ module RecordingStudioNotificationsEmail
       raise ArgumentError, "notifications are required" if notifications.empty?
       raise ArgumentError, "deliveries must match notifications" unless notifications.size == deliveries.size
 
+      RecordingStudioNotifications.with_recipient_locale(notifications.first.recipient) do
+        deliver_rollup_in_locale(
+          notifications: notifications,
+          deliveries: deliveries,
+          rollup_key: rollup_key,
+          cadence: cadence,
+          period_starts_at: period_starts_at,
+          period_ends_at: period_ends_at,
+          idempotency_key: idempotency_key
+        )
+      end
+    end
+
+    private
+
+    def deliver_rollup_in_locale(notifications:, deliveries:, rollup_key:, cadence:, period_starts_at:,
+                                 period_ends_at:, idempotency_key:)
       events = notifications.zip(deliveries).map do |notification, delivery|
         Event.wrap(notification, delivery: delivery)
       end
@@ -76,8 +95,6 @@ module RecordingStudioNotificationsEmail
 
       message.deliver_now
     end
-
-    private
 
     def mailer
       @configuration.resolve_mailer_class

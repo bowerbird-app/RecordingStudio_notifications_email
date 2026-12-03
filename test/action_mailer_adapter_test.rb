@@ -2,9 +2,27 @@
 
 require "test_helper"
 require "action_controller"
+require File.expand_path("../app/mailers/recording_studio_notifications_email/notification_mailer", __dir__)
 
 class ActionMailerAdapterTest < Minitest::Test
+  GENERIC_LABEL_KEY = "recording_studio.notifications.types.generic.label"
   Recipient = Struct.new(:id, :email, keyword_init: true)
+  LocalizedNotice = Struct.new(
+    :id, :notification_type, :title_key, :body_key, :recipient, :url,
+    keyword_init: true
+  ) do
+    def to_param
+      id
+    end
+
+    def title
+      I18n.t(title_key)
+    end
+
+    def body
+      I18n.t(body_key)
+    end
+  end
   Notification = Struct.new(:id, :notification_type, :title, :recipient, keyword_init: true) do
     def to_param
       id
@@ -146,7 +164,7 @@ class ActionMailerAdapterTest < Minitest::Test
   end
 
   def test_individual_delivery_falls_back_to_the_bundled_template
-    RecordingStudioNotifications.register_notification_type(:comment, label: "Comment")
+    RecordingStudioNotifications.register_notification_type(:comment, label_key: GENERIC_LABEL_KEY)
 
     with_absolute_open_link do
       @adapter.deliver(notification: build_notification, delivery: Delivery.new("delivery-1"))
@@ -324,7 +342,7 @@ class ActionMailerAdapterTest < Minitest::Test
     recipient = Recipient.new(id: "person-1", email: "person@example.test")
     notifications = [build_notification(id: "notification-1", recipient: recipient)]
 
-    RecordingStudioNotifications.register_notification_type(:comment, label: "Comment")
+    RecordingStudioNotifications.register_notification_type(:comment, label_key: GENERIC_LABEL_KEY)
     @adapter.deliver_rollup(
       notifications: notifications,
       deliveries: [Delivery.new("delivery-1")],
@@ -589,7 +607,64 @@ class ActionMailerAdapterTest < Minitest::Test
     assert_nil FakeMailer.params.fetch(:references)
   end
 
+  def test_recipient_locale_renders_the_translated_title_in_subject_and_body
+    previous_locales = I18n.available_locales
+    previous_delivery_method = ActionMailer::Base.delivery_method
+    recipient = Recipient.new(id: "person-fr", email: "person@example.test")
+    recipient.define_singleton_method(:locale) { :fr }
+    notice = LocalizedNotice.new(
+      id: "notification-fr",
+      notification_type: :comment,
+      title_key: "recording_studio_notifications_email.test.notice.title",
+      body_key: "recording_studio_notifications_email.test.notice.body",
+      recipient: recipient,
+      url: nil
+    )
+    I18n.available_locales = %i[en fr]
+    I18n.backend.store_translations(:en, locale_notice("English title", "English body"))
+    I18n.backend.store_translations(:fr, locale_notice("Nouveau commentaire", "Un message utile"))
+    ActionMailer::Base.delivery_method = :test
+    ActionMailer::Base.perform_deliveries = true
+    ActionMailer::Base.deliveries.clear
+    RecordingStudioNotificationsEmail::NotificationMailer.prepend_view_path(
+      RecordingStudioNotificationsEmail::Engine.root.join("app/views")
+    )
+    @configuration.mailer_class = RecordingStudioNotificationsEmail::NotificationMailer
+
+    with_unsubscribe_helpers do
+      with_absolute_open_link do
+        @adapter.deliver(notification: notice, delivery: Delivery.new("delivery-fr"))
+      end
+    end
+
+    message = ActionMailer::Base.deliveries.last
+    assert_equal "Nouveau commentaire", message.subject
+    assert_includes message.html_part.body.to_s, "Nouveau commentaire"
+    assert_includes message.html_part.body.to_s, "Un message utile"
+    assert_includes message.text_part.body.to_s, "Nouveau commentaire"
+    assert_includes message.text_part.body.to_s, "Un message utile"
+    refute_includes message.html_part.body.to_s, "English title"
+    refute_includes message.text_part.body.to_s, "English body"
+  ensure
+    I18n.available_locales = previous_locales
+    ActionMailer::Base.delivery_method = previous_delivery_method if previous_delivery_method
+  end
+
   private
+
+  def locale_notice(title, body)
+    {
+      recording_studio_notifications_email: {
+        test: { notice: { title: title, body: body } }
+      }
+    }
+  end
+
+  def with_unsubscribe_helpers(&)
+    RecordingStudioNotifications.stub(:list_unsubscribe_headers, {}) do
+      RecordingStudioNotifications.stub(:unsubscribe_url, nil, &)
+    end
+  end
 
   def register_email_templates(key, individual_mailer: nil, rollup_mailer: nil)
     email = {}
@@ -598,7 +673,7 @@ class ActionMailerAdapterTest < Minitest::Test
 
     RecordingStudioNotifications.register_notification_type(
       key,
-      label: key.to_s.tr("_", " ").capitalize,
+      label_key: GENERIC_LABEL_KEY,
       available_channels: [:email],
       channel_options: { email: email }
     )
@@ -639,6 +714,7 @@ class ActionMailerAdapterTest < Minitest::Test
     mailer_config.define_singleton_method(:default_url_options) { options }
     config = Object.new
     config.define_singleton_method(:action_mailer) { mailer_config }
+    config.define_singleton_method(:root) { Pathname.new(Dir.pwd) }
     application.define_singleton_method(:routes) { route_set }
     application.define_singleton_method(:config) { config }
     generator = @reply_key
