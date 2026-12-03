@@ -34,6 +34,8 @@ All notable changes to this project will be documented in this file.
   Flatpack as absolute `@source` paths, so a checkout that is not at the
   filesystem root still builds Flatpack component classes. Rebuild with
   `bin/rails tailwindcss:build` from `test/dummy`.
+- The dummy pins `puma` `>= 8.1.2` and `net-ssh` `>= 7.3.10`. Kamal stays
+  on the net-ssh 7.3 line.
 
 ## [0.7.0] - 2026-11-19
 

@@ -34,6 +34,9 @@ Flatpack gem trees as absolute `@source` paths. A checkout that is not at
 the filesystem root still picks up Flatpack component classes. Rebuild with
 `bin/rails tailwindcss:build` from `test/dummy`.
 
+The dummy pins `puma` `>= 8.1.2` and `net-ssh` `>= 7.3.10`. Kamal stays on
+the net-ssh 7.3 line.
+
 ## 0.7.0
 
 Development and dummy apps pin Recording Studio `~> 7.8` (`v7.8.0`),
