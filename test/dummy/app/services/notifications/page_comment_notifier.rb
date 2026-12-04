@@ -99,8 +99,6 @@ module Notifications
         actor: actor,
         root_recording: root_recording,
         recording: page_recording,
-        title_key: "dummy.notifications.page_comment.title",
-        body_key: "dummy.notifications.page_comment.body",
         params: {
           page: page.title.presence || "a page",
           comment: comment&.body.to_s

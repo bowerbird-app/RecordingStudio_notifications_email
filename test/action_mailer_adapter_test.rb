@@ -6,6 +6,12 @@ require File.expand_path("../app/mailers/recording_studio_notifications_email/no
 
 class ActionMailerAdapterTest < Minitest::Test
   GENERIC_LABEL_KEY = "recording_studio.notifications.types.generic.label"
+  TYPE_COPY = {
+    title_key: GENERIC_LABEL_KEY,
+    body_key: "recording_studio.notifications.types.generic.description",
+    trigger_key: GENERIC_LABEL_KEY,
+    params: []
+  }.freeze
   Recipient = Struct.new(:id, :email, keyword_init: true)
   LocalizedNotice = Struct.new(
     :id, :notification_type, :title_key, :body_key, :recipient, :url,
@@ -164,7 +170,7 @@ class ActionMailerAdapterTest < Minitest::Test
   end
 
   def test_individual_delivery_falls_back_to_the_bundled_template
-    RecordingStudioNotifications.register_notification_type(:comment, label_key: GENERIC_LABEL_KEY)
+    RecordingStudioNotifications.register_notification_type(:comment, label_key: GENERIC_LABEL_KEY, **TYPE_COPY)
 
     with_absolute_open_link do
       @adapter.deliver(notification: build_notification, delivery: Delivery.new("delivery-1"))
@@ -342,7 +348,7 @@ class ActionMailerAdapterTest < Minitest::Test
     recipient = Recipient.new(id: "person-1", email: "person@example.test")
     notifications = [build_notification(id: "notification-1", recipient: recipient)]
 
-    RecordingStudioNotifications.register_notification_type(:comment, label_key: GENERIC_LABEL_KEY)
+    RecordingStudioNotifications.register_notification_type(:comment, label_key: GENERIC_LABEL_KEY, **TYPE_COPY)
     @adapter.deliver_rollup(
       notifications: notifications,
       deliveries: [Delivery.new("delivery-1")],
@@ -674,6 +680,7 @@ class ActionMailerAdapterTest < Minitest::Test
     RecordingStudioNotifications.register_notification_type(
       key,
       label_key: GENERIC_LABEL_KEY,
+      **TYPE_COPY,
       available_channels: [:email],
       channel_options: { email: email }
     )

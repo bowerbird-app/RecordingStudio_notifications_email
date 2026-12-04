@@ -17,8 +17,6 @@ class SystemNotificationsController < ApplicationController
         notification_type: :system_announcement,
         recipient: recipient,
         actor: current_user,
-        title_key: "dummy.notifications.literal.title",
-        body_key: "dummy.notifications.literal.body",
         params: { text: title, body: body },
         metadata: {
           source: "system_notification",

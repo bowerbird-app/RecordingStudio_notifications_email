@@ -66,8 +66,6 @@ class DocsController < ApplicationController
       notification_type: :system_announcement,
       recipient: current_user,
       actor: current_user,
-      title_key: "dummy.notifications.literal.title",
-      body_key: "dummy.notifications.literal.body",
       params: {
         text: "Webhook lab target #{token.first(8)}",
         body: "Dummy target notification for webhook callback testing."

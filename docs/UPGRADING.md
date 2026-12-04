@@ -1,5 +1,60 @@
 # Upgrading
 
+## 0.9.0
+
+This gem requires Notifications `>= 0.25.0`, `< 1.0`. Development and the
+dummy pin `~> 0.25` (`v0.25.0`). Recording Studio stays `>= 7.1`, `< 8.0`.
+
+Notifications 0.25 stores a notification's copy on the type. `register`
+requires `title_key:`, `body_key:`, `trigger_key:`, and `params:`. `params`
+may be an empty array. `sample_params:` must include every declared name.
+`notify`, `notify_each`, and `notify_fan_out` raise `ArgumentError` when
+they receive `title_key:` or `body_key:`, and when a param is missing or
+not declared.
+
+This gem adds no migration. The mail adapter still calls `deliver_now`
+inside `with_recipient_locale`. Templates, suppressions, List-Unsubscribe
+headers, `DeliveryToken`, and reply signing are unchanged.
+
+Development and dummy locks move `rack` to 3.2.9 and `websocket-driver` to
+0.9.2. The dummy also moves `image_processing` to 2.2.2. Hosts do not need
+that pin unless they copied the dummy Gemfile.
+
+### Upgrade notes
+
+1. Stay on this gem `0.8.0` when the host is still below Notifications `0.25.0`.
+2. Drain in-flight `NotifyJob` jobs and fan-out payloads that still carry
+   `title_key` or `body_key`. A queued job that still includes those keys
+   raises `ArgumentError` after the upgrade.
+3. Bump this gem to `0.9.0` and Notifications to `>= 0.25.0`, `< 1.0`.
+4. On each `register` call, set `title_key:`, `body_key:`, `trigger_key:`,
+   and `params:`. Add a `sample_params:` hash that covers every name in
+   `params`. Put the strings in a locale file. `trigger_key:` is the
+   "Sent when…" sentence.
+5. Delete `title_key:` and `body_key:` from every `notify`, `notify_each`,
+   and `notify_fan_out` call. Pass only the declared params.
+
+```ruby
+RecordingStudioNotifications.register_notification_type(
+  :page_comment,
+  label_key: "notifications.types.page_comment.label",
+  description_key: "notifications.types.page_comment.description",
+  title_key: "notifications.page_comment.title",
+  body_key: "notifications.page_comment.body",
+  trigger_key: "notifications.page_comment.trigger",
+  params: %i[page],
+  sample_params: { page: "Quarterly roadmap" },
+  default_channels: %i[in_app email],
+  available_channels: %i[in_app email]
+)
+
+RecordingStudioNotifications.notify(
+  notification_type: :page_comment,
+  recipient: user,
+  params: { page: page.title }
+)
+```
+
 ## 0.8.0
 
 This gem requires Notifications `>= 0.23.0`, `< 1.0`. Development and the
@@ -182,7 +237,9 @@ RecordingStudioNotifications.register_notification_type(
 ```
 
 `label_key:` and `description_key:` are the Notifications 0.23 arguments.
-See 0.8.0. This 0.5.0 release stored template paths in `channel_options`.
+See 0.8.0. Notifications 0.25 also requires `title_key:`, `body_key:`,
+`trigger_key:`, and `params:` on `register`. See 0.9.0. This 0.5.0 release
+stored template paths in `channel_options`.
 
 Read a path with `definition.channel_options.dig(:email, :individual_mailer)`
 or `:rollup_mailer`. This gem no longer accepts `individual_mailer:` or

@@ -76,10 +76,10 @@ GIT
 
 GIT
   remote: https://github.com/bowerbird-app/RecordingStudio_notifications.git
-  revision: 285fa7897ff5552c4debd01645a54ca6ede5be85
-  tag: v0.23.0
+  revision: be1bf1a4b6e2929b3ba8133004b2e5eef5bb926d
+  tag: v0.25.0
   specs:
-    recording_studio_notifications (0.23.0)
+    recording_studio_notifications (0.25.0)
       flat_pack (>= 0.1.353)
       rails (~> 8.1.0)
       recording_studio (>= 7.1, < 8.0)
@@ -113,10 +113,10 @@ GIT
 PATH
   remote: .
   specs:
-    recording_studio_notifications_email (0.8.0)
+    recording_studio_notifications_email (0.9.0)
       rails (~> 8.1.0)
       recording_studio (>= 7.1, < 8.0)
-      recording_studio_notifications (>= 0.23.0, < 1.0)
+      recording_studio_notifications (>= 0.25.0, < 1.0)
 
 GEM
   remote: https://rubygems.org/
@@ -279,7 +279,7 @@ GEM
     prettyprint (0.2.1)
     prism (1.9.0)
     racc (1.8.1)
-    rack (3.2.8)
+    rack (3.2.9)
     rack-session (2.1.2)
       base64 (>= 0.1.0)
       rack (>= 3.0.0)
@@ -375,10 +375,10 @@ GEM
       actionview (>= 7.1.0)
       activesupport (>= 7.1.0)
       prism (>= 1.0)
-    websocket-driver (0.9.0)
+    websocket-driver (0.9.2)
       base64
       websocket-extensions (>= 0.2.0)
-    websocket-extensions (0.2.0)
+    websocket-extensions (0.3.0)
     zeitwerk (2.8.3)
 
 PLATFORMS
@@ -404,7 +404,7 @@ DEPENDENCIES
   recording_studio_logs (~> 0.9)!
   recording_studio_metrics (~> 0.10)!
   recording_studio_moveable (~> 6.1)!
-  recording_studio_notifications (~> 0.23)!
+  recording_studio_notifications (~> 0.25)!
   recording_studio_notifications_email!
   recording_studio_trashable (~> 1.3)!
   redis (~> 5.3)
@@ -474,7 +474,7 @@ CHECKSUMS
   prettyprint (0.2.1) sha256=d555d57ea6d7cf001d4774b693546a6bd88bec1e778ddffb5c60b68ceec4b7d4
   prism (1.9.0) sha256=7b530c6a9f92c24300014919c9dcbc055bf4cdf51ec30aed099b06cd6674ef85
   racc (1.8.1) sha256=4a7f6929691dbec8b5209a0b373bc2614882b55fc5d2e447a21aaa691303d62f
-  rack (3.2.8) sha256=1fecc85e463ebc7a2a945fff829ffcd549babeb1556384796fad946c28dc4ec7
+  rack (3.2.9) sha256=8235c1d08f0c461bedcff4413bbeba888173e5b09e1332ae951c98f0ee460dcc
   rack-session (2.1.2) sha256=595434f8c0c3473ae7d7ac56ecda6cc6dfd9d37c0b2b5255330aa1576967ffe8
   rack-test (2.3.0) sha256=b118d177cc002c572fc1b6fd8d19c9ed5881a36e8d6f689f9e618f9f861241e8
   rackup (2.3.1) sha256=6c79c26753778e90983761d677a48937ee3192b3ffef6bc963c0950f94688868
@@ -493,8 +493,8 @@ CHECKSUMS
   recording_studio_logs (0.9.0)
   recording_studio_metrics (0.10.0)
   recording_studio_moveable (6.1.0)
-  recording_studio_notifications (0.23.0)
-  recording_studio_notifications_email (0.8.0)
+  recording_studio_notifications (0.25.0)
+  recording_studio_notifications_email (0.9.0)
   recording_studio_trashable (1.3.0)
   redis (5.4.1) sha256=b5e675b57ad22b15c9bcc765d5ac26f60b675408af916d31527af9bd5a81faae
   redis-client (0.31.0) sha256=6820cb2a21e6795a823141f50fd25e655de2b8dc8ff833b43509a27b0263fd75
@@ -517,8 +517,8 @@ CHECKSUMS
   uri (1.1.2) sha256=89292e98eabbef6248b0a0ed5e7e398e152f83f17560023a6d94a7f492b169fb
   useragent (0.16.11) sha256=700e6413ad4bb954bb63547fa098dddf7b0ebe75b40cc6f93b8d54255b173844
   view_component (4.20.0) sha256=b720a646364487b57040a2b15dcb845ef86f9e65db6a9bf845374bab9fca2dd2
-  websocket-driver (0.9.0) sha256=4dfcc6ac0ea1b6771daf5fb54cbbca131e4d5922ea0a65ba2da980370dadbe9f
-  websocket-extensions (0.2.0) sha256=6fb0d0f687aa8adc8eafa5ce68db36dfd6a8ebf232515040ce27c33c1291e589
+  websocket-driver (0.9.2) sha256=e209b7fc987347ece48aec8ef724f6281ae8d3c540bf018f2cfb84923339f576
+  websocket-extensions (0.3.0) sha256=1492aabd79218294b564e67e9ee6a90abdac1a2981d35a49848bbc39754f0752
   zeitwerk (2.8.3) sha256=2c85125a8467ce069e20123d1e709a08955c9d29c118c25b46b7b7fafdbb92e5
 
 BUNDLED WITH
