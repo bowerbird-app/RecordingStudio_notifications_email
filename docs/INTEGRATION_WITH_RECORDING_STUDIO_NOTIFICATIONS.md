@@ -51,7 +51,7 @@ place and email delivery details in another.
 | Background jobs and retries | Owns delivery job, retry behavior, and status | Does not create a second job |
 | In-app notifications | Renders and manages the inbox | Does not manage the inbox |
 | Email recipient address | Supplies recipient object | Resolves email address |
-| Email content | Stores `title_key`, `body_key`, and `params` | Renders the title and body in the recipient locale, then selects the template |
+| Email content | Copies `title_key` and `body_key` from the registered type, and stores the params from `notify` | Renders the title and body in the recipient locale, then selects the template |
 | Sending email | Calls the registered channel | Calls Action Mailer `deliver_now` |
 | Delivery status | Marks delivery delivered or failed | Lets errors reach the core workflow |
 | Marking read | Owns the notification `open` route | Links individual emails to that route |
@@ -156,6 +156,21 @@ RecordingStudioNotifications.register_notification_type(
   description_key: "notifications.types.page_comment.description",
   # Optional locale key for the preference description.
 
+  title_key: "notifications.page_comment.title",
+  # Locale key for the heading. The email subject is that sentence.
+
+  body_key: "notifications.page_comment.body",
+  # Locale key for the supporting detail in the inbox and the email.
+
+  trigger_key: "notifications.page_comment.trigger",
+  # Locale key for the "Sent when…" sentence in the catalog.
+
+  params: %i[page],
+  # Names notify must pass. An empty array is valid when the copy has no placeholders.
+
+  sample_params: { page: "Quarterly roadmap" },
+  # Preview values. Every name in params needs a value here.
+
   default_channels: %i[in_app email],
   # Channels enabled by default for a new user, subject to product rules.
 
@@ -197,14 +212,8 @@ RecordingStudioNotifications.notify(
   recording: page_recording,
   # Recording Studio context used by the inbox and notification UI.
 
-  title_key: "notifications.page_comment.title",
-  # Locale key for the heading. The email subject is that sentence.
-
-  body_key: "notifications.page_comment.body",
-  # Locale key for the supporting detail in the inbox and the email.
-
   params: { page: "Quarterly roadmap" },
-  # Values interpolated into the title and body translations.
+  # Every name declared on register. title_key and body_key on this call raise.
 
   url: "/recordings/123/comments/all",
   # The in-app destination after the notification is opened.
@@ -275,6 +284,11 @@ RecordingStudioNotifications.register_notification_type(
   :page_comment,
   label_key: "notifications.types.page_comment.label",
   description_key: "notifications.types.page_comment.description",
+  title_key: "notifications.page_comment.title",
+  body_key: "notifications.page_comment.body",
+  trigger_key: "notifications.page_comment.trigger",
+  params: %i[page],
+  sample_params: { page: "Quarterly roadmap" },
   default_channels: %i[in_app email],
   available_channels: %i[in_app email],
   scope: :root,

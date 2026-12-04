@@ -4,12 +4,18 @@ en:
       literal:
         title: "%{text}"
         body: "%{body}"
+      generic:
+        title: "A notice for you"
+        body: "Open the app to read it."
+        trigger: "Sent when the product has a notice that does not fit another type."
       page_comment:
         title: "New comment on %{page}"
         body: "%{comment}"
+        trigger: "Sent when someone comments on a page you can see."
       page_created:
         title: "New page in %{workspace}"
         body: "%{page}"
+        trigger: "Sent when someone adds a page to a workspace you can open."
       types:
         generic:
           label: Generic notification
@@ -23,3 +29,4 @@ en:
         system_announcement:
           label: System announcement
           description: Global system notification sent to all users
+          trigger: "Sent when an admin posts a notice to people in this workspace."

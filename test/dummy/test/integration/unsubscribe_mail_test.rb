@@ -13,8 +13,6 @@ class UnsubscribeMailTest < ActiveSupport::TestCase
       notification_type: :system_announcement,
       recipient: user,
       actor: user,
-      title_key: "dummy.notifications.literal.title",
-      body_key: "dummy.notifications.literal.body",
       params: { text: "Unsubscribe target", body: "Fake address only." },
       channels: [:email],
       idempotency_key: "unsubscribe-mail/#{SecureRandom.uuid}"
@@ -28,6 +26,9 @@ class UnsubscribeMailTest < ActiveSupport::TestCase
 
     mail = ActionMailer::Base.deliveries.last
     open_url = RecordingStudioNotifications.notification_url(notification)
+    assert_equal "Unsubscribe target", mail.subject
+    assert_includes mail.html_part.body.to_s, "Fake address only."
+    assert_includes mail.text_part.body.to_s, "Fake address only."
     assert_match %r{\Ahttp://example\.com/.+/notifications/#{notification.id}/open\z}, open_url
     assert_includes mail.html_part.body.to_s, open_url
     assert_includes mail.text_part.body.to_s, open_url

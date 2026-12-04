@@ -2,9 +2,9 @@ source "https://rubygems.org"
 
 # Email notification channel under test
 gem "recording_studio_notifications_email", path: "../.."
-gem "recording_studio_notifications", "~> 0.23",
+gem "recording_studio_notifications", "~> 0.25",
     github: "bowerbird-app/RecordingStudio_notifications",
-    tag: "v0.23.0"
+    tag: "v0.25.0"
 
 # RecordingStudio engine
 gem "recording_studio", "~> 7.8", github: "bowerbird-app/RecordingStudio", tag: "v7.8.0"

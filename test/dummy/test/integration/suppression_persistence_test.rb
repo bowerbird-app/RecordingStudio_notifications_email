@@ -16,8 +16,6 @@ class SuppressionPersistenceTest < ActiveSupport::TestCase
       notification_type: :system_announcement,
       recipient: @user,
       actor: @user,
-      title_key: "dummy.notifications.literal.title",
-      body_key: "dummy.notifications.literal.body",
       params: { text: "Suppression target", body: "Fake address only." },
       channels: [:email],
       idempotency_key: "suppression/#{SecureRandom.uuid}"

@@ -4,6 +4,33 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [0.9.0] - 2026-12-04
+
+### Changed
+
+- Requires `recording_studio_notifications` `>= 0.25.0`, `< 1.0`.
+  Development and the dummy pin `~> 0.25` (`v0.25.0`).
+- This gem adds no migration. The mail adapter, templates, and channel
+  contract are unchanged. Copy is defined on `register` in Notifications.
+
+### Upgrade notes
+
+- Hosts on Notifications below `0.25.0` stay on this gem `0.8.0`.
+- Bump this gem to `0.9.0` and Notifications to `>= 0.25.0`, `< 1.0`.
+- There is no migration in either gem for this step.
+- On each `register` call, set `title_key:`, `body_key:`, `trigger_key:`,
+  and `params:`. `params` may be `[]`. `sample_params:` must include every
+  declared name. Put the strings, including the trigger sentence, in a
+  locale file.
+- Delete `title_key:` and `body_key:` from every `notify`, `notify_each`,
+  and `notify_fan_out` call. Pass only the declared params.
+- Drain in-flight `NotifyJob` jobs and fan-out payloads that still carry
+  `title_key` or `body_key` before you upgrade. A queued job that still
+  includes those keys raises `ArgumentError`.
+- Suppressions, List-Unsubscribe headers, `DeliveryToken`, reply signing,
+  who is mailed, template escaping, English mail chrome, and `deliver_now`
+  stay as they are.
+
 ## [0.8.0] - 2026-12-03
 
 ### Changed
@@ -555,7 +582,8 @@ unchanged.
 - Expiring signed correlation references.
 - Recording Studio-backed normalized event facade.
 
-[Unreleased]: https://github.com/bowerbird-app/RecordingStudio_notifications_email/compare/v0.8.0...HEAD
+[Unreleased]: https://github.com/bowerbird-app/RecordingStudio_notifications_email/compare/v0.9.0...HEAD
+[0.9.0]: https://github.com/bowerbird-app/RecordingStudio_notifications_email/compare/v0.8.0...v0.9.0
 [0.8.0]: https://github.com/bowerbird-app/RecordingStudio_notifications_email/compare/v0.7.0...v0.8.0
 [0.7.0]: https://github.com/bowerbird-app/RecordingStudio_notifications_email/compare/v0.6.0...v0.7.0
 [0.6.0]: https://github.com/bowerbird-app/RecordingStudio_notifications_email/compare/v0.5.4...v0.6.0

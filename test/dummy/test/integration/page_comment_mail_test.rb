@@ -16,9 +16,7 @@ class PageCommentMailTest < ActiveSupport::TestCase
       recipient: user,
       actor: user,
       root_recording: root,
-      title_key: "dummy.notifications.literal.title",
-      body_key: "dummy.notifications.literal.body",
-      params: { text: "New comment on Launch plan", body: "Looks good." },
+      params: { page: "Launch plan", comment: "Looks good." },
       channels: [:email],
       idempotency_key: "page-comment-mail/#{SecureRandom.uuid}"
     )
@@ -32,6 +30,9 @@ class PageCommentMailTest < ActiveSupport::TestCase
     mail = ActionMailer::Base.deliveries.last
     html = mail.html_part.body.to_s
     text = mail.text_part.body.to_s
+    assert_equal "New comment on Launch plan", mail.subject
+    assert_includes html, "Looks good."
+    assert_includes text, "Looks good."
     assert_includes html, "Open page"
     assert_includes html, "Notification type"
     assert_includes text, "Open page"
