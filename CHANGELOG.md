@@ -12,6 +12,10 @@ All notable changes to this project will be documented in this file.
   Development and the dummy pin `~> 0.25` (`v0.25.0`).
 - This gem adds no migration. The mail adapter, templates, and channel
   contract are unchanged. Copy is defined on `register` in Notifications.
+- Development and dummy locks update `rack` to 3.2.9 and `websocket-driver`
+  to 0.9.2. The dummy also moves `image_processing` to 2.2.2. Those pins
+  clear current Bundler Audit advisories. This gem does not depend on
+  `image_processing`.
 
 ### Upgrade notes
 

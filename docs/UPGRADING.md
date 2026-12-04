@@ -16,6 +16,10 @@ This gem adds no migration. The mail adapter still calls `deliver_now`
 inside `with_recipient_locale`. Templates, suppressions, List-Unsubscribe
 headers, `DeliveryToken`, and reply signing are unchanged.
 
+Development and dummy locks move `rack` to 3.2.9 and `websocket-driver` to
+0.9.2. The dummy also moves `image_processing` to 2.2.2. Hosts do not need
+that pin unless they copied the dummy Gemfile.
+
 ### Upgrade notes
 
 1. Stay on this gem `0.8.0` when the host is still below Notifications `0.25.0`.
