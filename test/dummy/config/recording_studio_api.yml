@@ -1,12 +1,17 @@
 # Loaded at boot. API 1.12 and newer raise when this file is missing.
+# API 1.26 and newer require root_type.
 shared:
   timeout: 5
+  root_type: Workspace
 
 development:
   timeout: 5
+  root_type: Workspace
 
 test:
   timeout: 5
+  root_type: Workspace
 
 production:
   timeout: 5
+  root_type: Workspace
