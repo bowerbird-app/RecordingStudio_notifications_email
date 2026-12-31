@@ -4,6 +4,37 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [0.10.0] - 2026-12-31
+
+### Changed
+
+- Development and dummy apps pin FlatPack `~> 0.5` (`v0.5.42`),
+  Recording Studio `~> 7.17` (`v7.17.0`), Accessible `~> 0.71` (`v0.71.0`),
+  API `~> 1.34` (`v1.34.0`), Icons `~> 0.6` (`v0.6.0`), Logs `~> 0.10`
+  (`v0.10.0`), Metrics `~> 0.12` (`v0.12.0`), Moveable `~> 6.2` (`v6.2.0`),
+  Notifications `~> 0.33` (`v0.33.0`), and Trashable `~> 1.4` (`v1.4.0`).
+  The dummy also pins Commentable `~> 0.13` (`v0.13.0`), Cache `~> 0.11`
+  (`v0.11.0`), and Root Switchable `~> 0.23` (`v0.23.0`). These are
+  development and test dependencies. Gemspec runtime ranges are unchanged:
+  Recording Studio `>= 7.1`, `< 8.0` and Notifications `>= 0.25.0`, `< 1.0`.
+- The dummy API config sets `root_type: Workspace` for API 1.26 and newer.
+- The dummy `simplecov` pin loosens from the exact `1.0.2` to `~> 1.3` so
+  the patched 1.3.3 line can resolve.
+- The root Gemfile adds `puma` `~> 8.2`. Both lockfiles resolve Puma
+  `8.2.1` and Debug `1.13.3`.
+- `.ruby-version` and `test/dummy/.ruby-version` move to `3.3.14`.
+- Security: lockfile-only dependency updates (action_text-trix 2.1.21,
+  addressable 2.10.0, bootsnap 1.27.1, crass 1.0.10, debug 1.13.3,
+  kamal 2.13.0, nokogiri 1.20.0, puma 8.2.1, rdoc 8.2.0, simplecov 1.3.3).
+
+### Upgrade notes
+
+- Bump this gem to `0.10.0`. No migration.
+- Hosts that pin these companion gems should move to the tags above.
+  Gemspec floors stay the same.
+- Hosts on API `>= 1.26` set `config.root_type` (the dummy uses
+  `Workspace`) and drop `api_management_authorization_required` if present.
+
 ## [0.9.0] - 2026-12-04
 
 ### Changed
